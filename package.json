@@ -1,0 +1,10 @@
+{
+  "name": "matchvision",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MatchVision — учебное веб-приложение для футбольной аналитики",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  }
+}

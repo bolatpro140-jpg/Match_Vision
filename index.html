@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d12">
+  <title>MatchVision — футбольная аналитика</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="MatchVision — главная">
+        <span class="brand-mark">M<span>V</span></span>
+        <span class="brand-name">Match<span>Vision</span><small>FOOTBALL ANALYTICS</small></span>
+      </a>
+      <div class="side-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+      <nav class="navigation" aria-label="Основная навигация">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">▦</span>Обзор</button>
+        <button class="nav-link" data-page="matches"><span class="nav-icon">◷</span>Матчи</button>
+        <button class="nav-link" data-page="compare"><span class="nav-icon">⇄</span>Сравнение команд</button>
+        <button class="nav-link" data-page="teams"><span class="nav-icon">♧</span>Команды</button>
+        <button class="nav-link" data-page="manage"><span class="nav-icon">＋</span>Управление</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="demo-note"><span class="status-dot"></span><div><b>Демо-режим</b><small>Тестовые данные проекта</small></div></div>
+        <div class="profile"><div class="avatar">MV</div><div><b>Аналитический центр</b><small>Локальный профиль</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb"><span>MatchVision</span><span class="crumb-sep">/</span><b id="pageName">Обзор</b></div>
+        <div class="topbar-right"><span class="live-indicator"><i></i> СИСТЕМА АКТИВНА</span><span class="date-label" id="todayLabel"></span></div>
+      </header>
+      <section class="page" id="page-overview">
+        <div class="page-heading"><div><div class="eyebrow">ЦЕНТР АНАЛИТИКИ <span class="demo-pill">DEMO DATA</span></div><h1>Обзор <span class="heading-accent">сезона</span></h1><p>Ключевые показатели и последние результаты в одном месте.</p></div><button class="primary-button" data-go="manage">＋ Добавить матч</button></div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="content-grid">
+          <section class="panel chart-panel"><div class="panel-heading"><div><h2>Результативность команд</h2><p>Забитые голы в демо-матчах</p></div><span class="panel-tag">ТОП-5</span></div><div id="scoringChart" class="bar-chart"></div></section>
+          <section class="panel"><div class="panel-heading"><div><h2>Последние матчи</h2><p>Недавно добавленные результаты</p></div><button class="text-button" data-go="matches">Все матчи →</button></div><div id="recentMatches" class="recent-list"></div></section>
+        </div>
+        <div class="panel insight-panel"><div class="insight-icon">✦</div><div><b>Аналитическая заметка</b><p id="insightText">Здесь появится краткая сводка по текущему набору матчей.</p></div><span class="insight-label">MATCHVISION INSIGHT</span></div>
+      </section>
+
+      <section class="page hidden" id="page-matches">
+        <div class="page-heading"><div><div class="eyebrow">БАЗА РЕЗУЛЬТАТОВ <span class="demo-pill">DEMO DATA</span></div><h1>Матчи</h1><p>Поиск и просмотр матчей из локального набора данных.</p></div><button class="primary-button" data-go="manage">＋ Добавить матч</button></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="matchSearch" type="search" placeholder="Поиск по команде или турниру..."></label><select id="teamFilter"><option value="">Все команды</option></select><select id="tournamentFilter"><option value="">Все турниры</option></select></div>
+        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>ДАТА</th><th>ТУРНИР</th><th>МАТЧ</th><th>СЧЁТ</th><th>СТАТУС</th><th></th></tr></thead><tbody id="matchesTable"></tbody></table></div><div class="empty-state hidden" id="matchesEmpty">Матчи не найдены. Измените фильтры или добавьте новую запись.</div></div>
+      </section>
+
+      <section class="page hidden" id="page-compare">
+        <div class="page-heading"><div><div class="eyebrow">СРАВНИТЕЛЬНАЯ АНАЛИТИКА</div><h1>Сравнение <span class="heading-accent">команд</span></h1><p>Сопоставьте статистику двух клубов по сохранённым матчам.</p></div></div>
+        <div class="panel compare-controls"><div class="select-field"><label for="compareA">КОМАНДА A</label><select id="compareA"></select></div><div class="versus">VS</div><div class="select-field"><label for="compareB">КОМАНДА B</label><select id="compareB"></select></div></div>
+        <div id="comparisonResult"></div>
+      </section>
+
+      <section class="page hidden" id="page-teams">
+        <div class="page-heading"><div><div class="eyebrow">КЛУБНЫЙ СПРАВОЧНИК</div><h1>Команды</h1><p>Профили клубов и показатели на основе демо-матчей.</p></div></div>
+        <div class="team-grid" id="teamGrid"></div>
+      </section>
+
+      <section class="page hidden" id="page-manage">
+        <div class="page-heading"><div><div class="eyebrow">УПРАВЛЕНИЕ ДАННЫМИ</div><h1>Добавить <span class="heading-accent">матч</span></h1><p>Новая запись сохранится в браузере на этом устройстве.</p></div></div>
+        <div class="form-layout">
+          <form class="panel match-form" id="matchForm" novalidate>
+            <div class="form-heading"><div><h2>Данные матча</h2><p>Заполните основные сведения о встрече.</p></div><span class="required-note">* Обязательные поля</span></div>
+            <div class="form-grid">
+              <div class="form-field"><label for="matchDate">Дата матча *</label><input id="matchDate" name="date" type="date" required></div>
+              <div class="form-field"><label for="matchTournament">Турнир *</label><input id="matchTournament" name="tournament" placeholder="Например, Premier League" maxlength="50" required></div>
+              <div class="form-field"><label for="homeTeam">Хозяева *</label><select id="homeTeam" name="homeTeam" required></select></div>
+              <div class="form-field"><label for="awayTeam">Гости *</label><select id="awayTeam" name="awayTeam" required></select></div>
+              <div class="form-field"><label for="homeGoals">Голы хозяев *</label><input id="homeGoals" name="homeGoals" type="number" min="0" max="30" placeholder="0" required></div>
+              <div class="form-field"><label for="awayGoals">Голы гостей *</label><input id="awayGoals" name="awayGoals" type="number" min="0" max="30" placeholder="0" required></div>
+            </div>
+            <div class="form-error hidden" id="formError" role="alert"></div>
+            <div class="form-actions"><button type="reset" class="secondary-button">Очистить</button><button type="submit" class="primary-button">Сохранить матч <span>→</span></button></div>
+          </form>
+          <aside class="panel form-tip"><div class="tip-icon">ⓘ</div><h3>Важно знать</h3><p>MatchVision сейчас работает с демонстрационными данными. Добавленные записи хранятся в LocalStorage браузера и не отправляются на сервер.</p><div class="tip-divider"></div><div class="tip-row"><span>Формат</span><b>Локальная запись</b></div><div class="tip-row"><span>Проверка</span><b>До сохранения</b></div><div class="tip-row"><span>Источник</span><b>Пользователь</b></div></aside>
+        </div>
+      </section>
+      <footer class="footer"><span>© 2026 MatchVision</span><span>Учебный MVP · Данные демонстрационные</span></footer>
+    </main>
+  </div>
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
