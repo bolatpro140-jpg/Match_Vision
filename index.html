@@ -47,10 +47,22 @@
       </section>
 
       <section class="page hidden" id="page-matches">
-        <div class="page-heading"><div><div class="eyebrow">БАЗА РЕЗУЛЬТАТОВ <span class="demo-pill">DEMO DATA</span></div><h1>Матчи</h1><p>Поиск и просмотр матчей из локального набора данных.</p></div><button class="primary-button" data-go="manage">＋ Добавить матч</button></div>
-        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="matchSearch" type="search" placeholder="Поиск по команде или турниру..."></label><select id="teamFilter"><option value="">Все команды</option></select><select id="tournamentFilter"><option value="">Все турниры</option></select><select id="resultFilter"><option value="">Любой результат</option><option value="home">Победа хозяев</option><option value="draw">Ничья</option><option value="away">Победа гостей</option></select><button type="button" class="secondary-button" id="resetFilters">Сбросить</button></div>
-        <div class="results-meta" id="matchesMeta"></div>
-        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th><button type="button" class="sort-button" id="sortDate">ДАТА <span id="sortArrow">↓</span></button></th><th>ТУРНИР</th><th>МАТЧ</th><th>СЧЁТ</th><th>РЕЗУЛЬТАТ</th><th></th></tr></thead><tbody id="matchesTable"></tbody></table></div><div class="empty-state hidden" id="matchesEmpty">Матчи не найдены. Измените фильтры или добавьте новую запись.</div></div>
+        <div class="page-heading matches-heading"><div><div class="eyebrow">ФУТБОЛЬНЫЙ ЦЕНТР <span class="demo-pill">DEMO DATA</span></div><h1>Матчи</h1><p>Результаты и расписание по футбольным турнирам.</p></div><button class="primary-button" data-go="manage">＋ Добавить матч</button></div>
+        <div class="matches-toolbar">
+          <div class="match-tabs" role="group" aria-label="Фильтр матчей">
+            <button class="match-tab active" data-match-status="all">Все <b id="countAll">0</b></button>
+            <button class="match-tab" data-match-status="live"><i class="live-dot"></i> Live <b id="countLive">0</b></button>
+            <button class="match-tab" data-match-status="finished">Завершённые <b id="countFinished">0</b></button>
+            <button class="match-tab" data-match-status="upcoming">Предстоящие <b id="countUpcoming">0</b></button>
+          </div>
+          <div class="match-tools">
+            <label class="match-search"><span>⌕</span><input id="matchSearch" type="search" placeholder="Команда или турнир"></label>
+            <select id="teamFilter" aria-label="Фильтр по команде"><option value="">Все команды</option></select>
+            <select id="tournamentFilter" aria-label="Фильтр по турниру"><option value="">Все турниры</option></select>
+          </div>
+        </div>
+        <div class="match-groups" id="matchGroups"></div>
+        <div class="empty-state hidden" id="matchesEmpty">Матчи не найдены. Измените фильтры или добавьте новую запись.</div>
       </section>
 
       <section class="page hidden" id="page-compare">
@@ -80,13 +92,19 @@
             <div class="form-error hidden" id="formError" role="alert"></div>
             <div class="form-actions"><button type="reset" class="secondary-button">Очистить</button><button type="submit" class="primary-button">Сохранить матч <span>→</span></button></div>
           </form>
-          <aside class="panel form-tip"><div class="tip-icon">ⓘ</div><h3>Важно знать</h3><p>MatchVision сейчас работает с демонстрационными данными. Добавленные записи хранятся в LocalStorage браузера и не отправляются на сервер.</p><div class="tip-divider"></div><div class="tip-row"><span>Формат</span><b>Локальная запись</b></div><div class="tip-row"><span>Проверка</span><b>До сохранения</b></div><div class="tip-row"><span>Источник</span><b>Пользователь</b></div><button type="button" class="secondary-button reset-data" id="resetData">Вернуть демо-данные</button></aside>
+          <aside class="panel form-tip"><div class="tip-icon">ⓘ</div><h3>Важно знать</h3><p>MatchVision сейчас работает с демонстрационными данными. Добавленные записи хранятся в LocalStorage браузера и не отправляются на сервер.</p><div class="tip-divider"></div><div class="tip-row"><span>Формат</span><b>Локальная запись</b></div><div class="tip-row"><span>Проверка</span><b>До сохранения</b></div><div class="tip-row"><span>Источник</span><b>Пользователь</b></div></aside>
         </div>
       </section>
       <footer class="footer"><span>© 2026 MatchVision</span><span>Учебный MVP · Данные демонстрационные</span></footer>
     </main>
   </div>
-  <div class="modal hidden" id="teamModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card" id="modalCard"></div></div>
+  <div class="team-modal hidden" id="teamModal" role="dialog" aria-modal="true" aria-labelledby="teamModalName">
+    <div class="team-modal-backdrop" data-close-modal></div>
+    <section class="team-modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Закрыть">×</button>
+      <div id="teamModalContent"></div>
+    </section>
+  </div>
   <div class="toast hidden" id="toast" role="status"></div>
   <script src="js/data.js"></script>
   <script src="js/storage.js"></script>
