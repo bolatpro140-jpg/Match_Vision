@@ -23,6 +23,9 @@
         <button class="nav-link" data-page="matches"><span class="nav-icon">◷</span>Матчи</button>
         <button class="nav-link" data-page="compare"><span class="nav-icon">⇄</span>Сравнение команд</button>
         <button class="nav-link" data-page="teams"><span class="nav-icon">♧</span>Команды</button>
+        <button class="nav-link" data-page="favorites"><span class="nav-icon">☆</span>Избранное</button>
+        <button class="nav-link" data-page="statistics"><span class="nav-icon">▥</span>Статистика</button>
+        <button class="nav-link" data-page="news"><span class="nav-icon">▤</span>Новости</button>
         <button class="nav-link" data-page="manage"><span class="nav-icon">＋</span>Управление</button>
       </nav>
       <div class="sidebar-bottom">
@@ -74,6 +77,28 @@
       <section class="page hidden" id="page-teams">
         <div class="page-heading"><div><div class="eyebrow">КЛУБНЫЙ СПРАВОЧНИК</div><h1>Команды</h1><p>Профили клубов и показатели на основе демо-матчей.</p></div></div>
         <div class="team-grid" id="teamGrid"></div>
+      </section>
+
+      <section class="page hidden" id="page-favorites">
+        <div class="page-heading"><div><div class="eyebrow">ВАША ПЕРСОНАЛЬНАЯ ЛЕНТА</div><h1>Избранное</h1><p>Любимые клубы и матчи, которые вы отметили звёздочкой.</p></div></div>
+        <section class="panel favorites-section"><div class="panel-heading"><div><h2>Избранные команды</h2><p>Быстрый доступ к профилям клубов</p></div><span class="panel-tag" id="favoriteTeamCount">0 КЛУБОВ</span></div><div class="favorite-team-grid" id="favoriteTeams"></div></section>
+        <section class="panel favorites-section"><div class="panel-heading"><div><h2>Избранные матчи</h2><p>Сохранённые встречи</p></div><span class="panel-tag" id="favoriteMatchCount">0 МАТЧЕЙ</span></div><div id="favoriteMatches" class="favorite-match-list"></div></section>
+      </section>
+
+      <section class="page hidden" id="page-statistics">
+        <div class="page-heading"><div><div class="eyebrow">ЦИФРЫ И ТЕНДЕНЦИИ <span class="demo-pill">DEMO DATA</span></div><h1>Расширенная <span class="heading-accent">статистика</span></h1><p>Сводные показатели клубов на основе матчей, сохранённых в проекте.</p></div></div>
+        <div class="stats-grid" id="advancedStats"></div>
+        <div class="content-grid statistics-grid"><section class="panel"><div class="panel-heading"><div><h2>Результативность клубов</h2><p>Забитые голы по всем командам</p></div><span class="panel-tag">ГОЛЫ</span></div><div id="teamGoalsChart" class="bar-chart"></div></section>
+        <section class="panel"><div class="panel-heading"><div><h2>Распределение результатов</h2><p>Победы, ничьи и поражения в базе</p></div></div><div id="resultBreakdown" class="result-breakdown"></div></section></div>
+        <section class="panel stats-table-panel"><div class="panel-heading"><div><h2>Таблица клубов</h2><p>Сортировка по очкам, рассчитанным по демо-матчам</p></div></div><div class="table-scroll"><table><thead><tr><th>КОМАНДА</th><th>М</th><th>В</th><th>Н</th><th>П</th><th>ЗМ</th><th>ПМ</th><th>РМ</th><th>ОЧКИ</th></tr></thead><tbody id="statisticsTable"></tbody></table></div></section>
+        <p class="data-disclaimer">Показатели рассчитываются автоматически из локальной демонстрационной базы. Это не официальная турнирная таблица.</p>
+      </section>
+
+      <section class="page hidden" id="page-news">
+        <div class="page-heading"><div><div class="eyebrow">ФУТБОЛЬНЫЙ МЕДИАЦЕНТР <span class="demo-pill">DEMO CONTENT</span></div><h1>Спортивные <span class="heading-accent">новости</span></h1><p>Демонстрационная лента материалов о клубах, турнирах и футбольной аналитике.</p></div></div>
+        <div class="news-toolbar"><div class="news-filters" id="newsFilters"><button class="news-filter active" data-news-category="Все">Все</button><button class="news-filter" data-news-category="Клубы">Клубы</button><button class="news-filter" data-news-category="Турниры">Турниры</button><button class="news-filter" data-news-category="Аналитика">Аналитика</button></div><label class="match-search news-search"><span>⌕</span><input id="newsSearch" type="search" placeholder="Поиск по новостям"></label></div>
+        <div class="news-grid" id="newsGrid"></div>
+        <p class="data-disclaimer">Материалы ниже — демонстрационные тексты для проверки интерфейса. Это не актуальные новости и не публикации СМИ.</p>
       </section>
 
       <section class="page hidden" id="page-manage">
